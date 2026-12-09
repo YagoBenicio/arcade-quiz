@@ -1,6 +1,10 @@
 
 # ARCADE - Quiz Gamer
 
+## Acesse o site
+
+[ARCADE - Quiz Gamer](https://yagobenicio.github.io/arcade-quiz/)
+
 ## Sobre o projeto
 
 O ARCADE é um quiz interativo sobre videogames, inspirado nos clássicos fliperamas.
