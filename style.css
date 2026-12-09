@@ -1,0 +1,457 @@
+/* Fontes utilizadas no projeto */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap');
+
+/* Paleta de cores do ARCADE */
+:root {
+    --fundo: #0b1020;
+    --painel: #11162A;
+    --dourado: #FACC15;
+    --dourado-claro: #FDE68A;
+    --texto: #F5F5F5;
+    --texto-secundario: #B8B8C8;
+    --verde: #22C55E;
+    --vermelho: #EF4444;
+}
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mantém as telas inativas ocultas */
+[hidden] {
+    display: none !important;
+}
+
+/* Tipografia dos títulos */
+h1,
+h2 {
+    font-family: 'Press Start 2P', monospace;
+    color: var(--dourado);
+    line-height: 1.6;
+}
+
+p {
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Fundo quadriculado inspirado nos jogos retrô */
+body {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* Cabeçalho do site */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 5%;
+    background-color: var(--fundo);
+    border-bottom: 2px solid var(--dourado);
+}
+
+/* Nome e subtítulo da marca */
+.logo h1 {
+    font-size: 22px;
+}
+
+.logo span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Menu de navegação */
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav button {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid transparent;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+nav button:hover,
+nav button.ativo {
+    color: var(--dourado);
+}
+
+/* Destaque do botão de recordes */
+nav button[data-tela="recorde"] {
+    border-color: var(--dourado);
+    color: var(--dourado);
+}
+
+/* Área principal do site */
+.conteudo {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+}
+
+/* Estilo compartilhado entre os painés */
+.painel {
+    width: 100%;
+    padding: 35px;
+    background-color: var(--painel);
+    border: 2px solid var(--dourado);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.painel h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.painel h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.painel p {
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+}
+
+/* Apresentação da tela Inicial */
+.apresentacao h2 {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+/* Cards de informação e instruções */
+.informacoes,
+.passos {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.informacoes {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.passos {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.informacoes>div,
+.passos>div {
+    background-color: var(--fundo);
+    border: 1px solid #35405A;
+    border-radius: 8px;
+    padding: 18px;
+    line-height: 1.6;
+}
+
+.informacoes span {
+    color: var(--dourado);
+    font-weight: 700;
+    display: block;
+}
+
+/* Botões principais */
+.botao {
+    background-color: var(--dourado);
+    color: var(--fundo);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 #B58B00;
+    transition: background-color 0.2s;
+}
+
+.botao:hover:not(:disabled) {
+    background-color: var(--dourado-claro);
+}
+
+.botao:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Botões secúndários */
+.botao-secundario {
+    background: transparent;
+    color: var(--dourado);
+    border: 1px solid var(--dourado);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 10px;
+}
+
+.botao-secundario:hover {
+    background-color: var(--fundo);
+}
+
+/* Destaque para navegação pelo teclado */
+button:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 4px;
+}
+
+/* Informações da partida */
+.status-quiz {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+#score {
+    color: var(--dourado);
+}
+
+/* Barra de progresso */
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--dourado);
+    margin-bottom: 30px;
+}
+
+/* Organização das alternativas */
+.alternativas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.alternativa {
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 2px solid #35405A;
+    border-radius: 8px;
+    padding: 18px;
+    font-size: 16px;
+    text-align: left;
+}
+
+.alternativa:hover:not(:disabled) {
+    border-color: var(--dourado);
+}
+
+/* Feedback das respostas */
+.alternativa.correta {
+    background-color: #163526;
+    border-color: var(--verde);
+}
+
+.alternativa.incorreta {
+    background-color: #421E24;
+    border-color: var(--vermelho);
+}
+
+.alternativa:disabled {
+    cursor: default;
+}
+
+#feedback {
+    min-height: 26px;
+    font-weight: 600;
+}
+
+#feedback.correta {
+    color: var(--verde);
+}
+
+#feedback.incorreta {
+    color: var(--vermelho);
+}
+
+/* Pontuação em destaque */
+.pontuacao {
+    color: var(--dourado);
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 4vw, 36px);
+    border: 2px solid var(--dourado);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 400px;
+}
+
+#classificacao {
+    color: var(--dourado);
+}
+
+.acertos,
+.acertos span {
+    color: var(--verde);
+}
+
+.erros,
+.erros span {
+    color: var(--vermelho);
+}
+
+/* Rodapé do site */
+.rodape {
+    background-color: var(--fundo);
+    border-top: 2px solid var(--dourado);
+    text-align: center;
+    padding: 20px;
+}
+
+.rodape p {
+    font-weight: 600;
+}
+
+.rodape small {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* Adaptação para tables e celulares */
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 10px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .conteudo {
+        padding: 25px 15px;
+    }
+
+    .painel {
+        padding: 25px 15px;
+    }
+
+    .painel h2 {
+        font-size: 20px;
+    }
+
+    .painel h3 {
+        font-size: 18px;
+    }
+
+    .passos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alternativas {
+        grid-template-columns: 1fr;
+    }
+
+    .botao {
+        width: 100%;
+    }
+}
+
+/* Adaptação para telas ainda menores */
+@media (max-width: 480px) {
+
+    .informacoes,
+    .passos {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 4px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .status-quiz {
+        font-size: 12px;
+    }
+
+    .pontuacao {
+        font-size: 20px;
+    }
+}
+
+/* Logotipo do cabeçalho */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+}
+
+/* Máquina arcade na apresentação */
+.apresentacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.maquina-arcade {
+    width: 180px;
+    max-width: 100%;
+}
+
+.texto-apresentacao {
+    flex: 1;
+}
+
+/* Adaptação da apresentação para celulares */
+@media (max-width: 768px) {
+    .apresentacao {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .maquina-arcade {
+        width: 110px;
+    }
+}
+
+/* Elementos gráficos decorativos */
+.trofeu {
+    width: 80px;
+    height: auto;
+}
+
+.icone {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 8px;
+}

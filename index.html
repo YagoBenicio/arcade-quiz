@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ARCADE - UNAMA</title>
+
+    <!-- Ícone da aba do navegador -->
+    <link rel="icon" type="image/svg+xml" href="assets/arcade.svg">
+
+    <!-- Conexão com o CSS-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho e menu de navegação-->
+    <header class="cabecalho">
+        <div class="logo">
+            <img src="assets/arcade.svg" alt="Máquina de fliperama">
+            <div>
+                <h1>ARCADE</h1>
+                <span>Quiz Gamer</span>
+            </div>
+        </div>
+
+        <nav aria-label="Menu principal">
+            <button type="button" data-tela="inicio">Início</button>
+            <button type="button" data-tela="como-funciona">Como funciona</button>
+            <button type="button" data-tela="sobre">Sobre</button>
+            <button type="button" data-tela="recorde">Recorde</button>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal do site -->
+    <main class="conteudo">
+
+        <!-- Tela inicial -->
+        <section id="inicio" class="painel">
+            <div class="apresentacao">
+
+                <img src="assets/arcade.svg" alt="Máquina arcade" class="maquina-arcade">
+
+                <div class="texto-apresentacao">
+                    <h2>ARCADE</h2>
+                    <p>Quiz Gamer</p>
+
+                    <h3>Você realmente entende do universo dos games?</h3>
+
+                    <p>Responda 10 perguntas e descubra até onde vai seu conhecimento gamer.</p>
+
+                    <button type="button" id="iniciar" class="botao">
+                        PRESS START
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Informações sobre o quiz -->
+            <div class="informacoes">
+                <div>
+                    <span class="icone">❓</span>
+                    10 perguntas
+                </div>
+
+                <div>
+                    <span class="icone">🎮</span>
+                    4 alternativas
+                </div>
+
+                <div>
+                    <span class="icone">🏆</span>
+                    Recorde pessoal
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Painel de instruções -->
+        <section id="como-funciona" class="painel" hidden>
+            <h2>Como funciona</h2>
+            <p>Aprenda a jogar em quatro passos.</p>
+
+            <div class="passos">
+                <div>1. Clique em PRESS START.</div>
+                <div>2. Responda 10 perguntas.</div>
+                <div>3. Escolha uma das 4 alternativas.</div>
+                <div>4. Confira sua pontuação final.</div>
+            </div>
+
+            <p>Cada acerto vale 100 pontos.</p>
+
+            <button type="button" id="iniciar-instrucoes" class="botao">COMEÇAR QUIZ</button>
+        </section>
+
+        <!-- Painel sobre o projeto -->
+        <section id="sobre" class="painel" hidden>
+            <h2>Sobre</h2>
+
+            <p>O ARCADE é um quiz interativo sobre o universo dos videogames,
+                inspirado nos clássicos fliperamas.</p>
+
+            <p>Desenvolvido como um projeto acadêmico da disciplina Web Coding,
+                do curso de Ciência da Computação.</p>
+
+            <p>Tecnologias: HTML5, CSS3 e JavaScript.</p>
+
+            <button type="button" data-tela="inicio" class="botao">
+                VOLTAR AO INÍCIO</button>
+        </section>
+
+        <!-- Painel de recordes pessoais -->
+        <section id="recorde" class="painel" hidden>
+            <h2>Seu recorde</h2>
+            <img src="assets/trofeu.svg" alt="Troféu" class="trofeu">
+
+            <div class="pontuacao" id="melhor-pontuacao">0 PTS</div>
+
+            <p>Seu melhor resultado no quiz.</p>
+
+            <div class="informacoes">
+
+                <div>Última pontuação:<span id="ultima-pontuacao">0</span></div>
+
+                <div>Tentativas:<span id="tentativas">0</span></div>
+            </div>
+
+            <button type="button" id="iniciar-recorde" class="botao">JOGAR</button>
+        </section>
+
+        <!-- Tela de perguntas do quiz -->
+        <section id="quiz" class="painel" hidden>
+            <h2>ARCADE</h2>
+
+            <!-- Informações da partida -->
+            <div class="status-quiz">
+                <span id="contador">Pergunta 1/10</span>
+                <span id="score">Score: 0</span>
+            </div>
+
+            <!-- Barra de progresso -->
+            <progress id="progresso" value="0" max="10" aria-label="progresso do quiz"></progress>
+
+            <!-- Perguntas e alternativas -->
+            <form id="form-quiz">
+                <h3 id="pergunta"></h3>
+
+                <div id="alternativas" class="alternativas"></div>
+
+                <p id="feedback" aria-live="polite"></p>
+
+                <button type="submit" id="proxima" class="botao" disabled>PRÓXIMA PERGUNTA</button>
+            </form>
+        </section>
+
+        <!-- Tela de resultado final -->
+        <section id="resultado" class="painel" hidden>
+            <h2>GAME OVER</h2>
+            <img src="assets/trofeu.svg" alt="Troféu" class="trofeu">
+
+            <div id="pontuacao-final" class="pontuacao">0 PTS</div>
+
+            <p id="porcentagem">0% de aproveitamento</p>
+
+            <h3 id="classificacao"></h3>
+            <p id="mensagem-final"></p>
+
+            <!-- Desempenho do jogador -->
+            <div class="informacoes">
+                <div class="acertos">Acertos: <span id="acertos">0</span>
+                </div>
+
+                <div class="erros">Erros: <span id="erros">0</span>
+                </div>
+            </div>
+
+            <button type="button" id="reiniciar" class="botao">PLAY AGAIN</button>
+
+            <button type="button" data-tela="inicio" class="botao-secundario">Voltar ao início</button>
+        </section>
+
+    </main>
+
+    <!-- Rodapé e informações acadêmicas -->
+    <footer class="rodape">
+        <p>ARCADE - UNAMA</p>
+        <small>Ciência da Computação | 2026</small>
+    </footer>
+
+
+    <!-- Conexão com o JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
